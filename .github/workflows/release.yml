@@ -45,6 +45,8 @@ jobs:
     needs: data
     runs-on: ubuntu-latest
     strategy:
+      # one at a time: each job creates the day's GitHub release if it's missing, and eight at once race to create it
+      max-parallel: 1
       matrix:
         server: [EU-Normal, EU-PvP, EU-Roleplay, EU-RoleplayPvP, US-Normal, US-PvP, US-Roleplay, US-RoleplayPvP]
     steps:
