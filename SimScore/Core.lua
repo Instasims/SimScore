@@ -59,14 +59,28 @@ function S.Line(scores)
   return "SimScore " .. table.concat(parts, " ")
 end
 
--- The scores of "First Surname" in the region's data, { { tenths, spec }, ... } best first (the data file's order:
--- (score, spec index) pairs), or nil
+-- A data file's score and spec index in one number: tenths * SPEC_SLOTS + spec
+S.SPEC_SLOTS = 32
+
+-- The scores of "First Surname" in the region's data, { { tenths, spec }, ... } best first, or nil. An entry is one
+-- packed number, or a table of them best first for more than one spec; an older file's, (score, spec) pairs.
 function S.Lookup(db, region, name)
   local d = db and db[region]
   local e = d and d[name]
-  if type(e) ~= "table" or not d.specs then return nil end
+  if not d or not d.specs then return nil end
+  if type(e) == "number" then e = { e } elseif type(e) ~= "table" then return nil end
   local out = {}
-  for i = 1, #e - 1, 2 do out[#out + 1] = { e[i], d.specs[e[i + 1]] } end
+  -- a file from before packing (no d.packed): (score, spec index) pairs
+  if not d.packed then
+    for i = 1, #e - 1, 2 do
+      if d.specs[e[i + 1]] then out[#out + 1] = { e[i], d.specs[e[i + 1]] } end
+    end
+    return #out > 0 and out or nil
+  end
+  for _, p in ipairs(e) do
+    local spec = d.specs[p % S.SPEC_SLOTS]
+    if spec then out[#out + 1] = { math.floor(p / S.SPEC_SLOTS), spec } end
+  end
   if #out == 0 then return nil end
   return out
 end
@@ -77,7 +91,7 @@ function S.Count(db, region)
   local n = 0
   if type(d) ~= "table" then return 0 end
   for k, v in pairs(d) do
-    if k ~= "specs" and type(v) == "table" then n = n + 1 end
+    if k ~= "specs" and (type(v) == "number" or type(v) == "table") then n = n + 1 end
   end
   return n
 end

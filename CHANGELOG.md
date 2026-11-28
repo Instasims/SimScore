@@ -10,6 +10,10 @@ Scores come from the characters Instasims has seen, so on most servers many play
 
 Changes to the addon itself:
 
+## 1.6.0
+
+- The scores take about half the memory they did in game, and their files are a quarter smaller.
+
 ## 1.5.0
 
 - On a server with no scores yet, a line in the chat on login says so, with a link to our Discord for anyone who'd
