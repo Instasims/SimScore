@@ -10,6 +10,10 @@ Scores come from the characters Instasims has seen, so on most servers many play
 
 Changes to the addon itself:
 
+## 1.6.1
+
+- SimScore and its data addons have an icon in the AddOns list instead of a question mark.
+
 ## 1.6.0
 
 - The scores take about half the memory they did in game, and their files are a quarter smaller.

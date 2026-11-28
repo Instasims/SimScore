@@ -1,7 +1,8 @@
 ## Interface: 16001
 ## Title: SimScore
+## IconTexture: Interface\Icons\INV_Misc_Note_01
 ## Notes: A player's SimScore in their tooltip: how their gear and talents sim against every character of their spec. Install your server's SimScore data too.
-## Version: 1.6.0
+## Version: 1.6.1
 
 Core.lua
 SimScore.lua

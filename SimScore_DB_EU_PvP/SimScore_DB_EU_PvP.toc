@@ -1,5 +1,6 @@
 ## Interface: 16001
 ## Title: SimScore Data (EU PvP)
+## IconTexture: Interface\Icons\INV_Misc_Note_01
 ## Notes: SimScore's scores for the EU PvP server. Loaded by SimScore on that server.
 ## Version: 1.0.0
 ## LoadOnDemand: 1
