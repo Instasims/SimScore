@@ -27,13 +27,15 @@ jobs:
               curl -fsS "https://instasims.org/api/simscores/forever/${region}/${ruleset}.lua" -o "$dir/Data.lua"
             done
           done
+      - name: Write each server's coverage into the README and the release notes
+        run: node .github/scripts/coverage.mjs
       - id: tag
         name: Commit and tag the day's data
         run: |
           tag="v$(date -u +%Y%m%d)"
           git config user.name "SimScore release"
           git config user.email "actions@users.noreply.github.com"
-          git add SimScore_DB_*/Data.lua
+          git add SimScore_DB_*/Data.lua README.md CHANGELOG.md
           git commit -m "Data of $(date -u +%F)" || true
           git tag -f "$tag"
           git push origin HEAD "$tag" --force

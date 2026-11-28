@@ -1,6 +1,19 @@
 # SimScore
 
-Each release carries the day's scores. Changes to the addon itself:
+Each release carries the day's scores.
+
+<!-- coverage -->
+**This release's scores:** EU PvP 730 characters · EU Normal 124 · US PvP 13 · EU Roleplay 4 · EU Roleplay PvP 3 · US Normal, US Roleplay and US Roleplay PvP none yet.
+
+Scores come from the characters Instasims has seen, so on most servers many players don't have one yet. We're looking for data contributors: if you'd like to help fill in your server, join us on [Discord](https://discord.gg/pnVEYu4).
+<!-- /coverage -->
+
+Changes to the addon itself:
+
+## 1.5.0
+
+- On a server with no scores yet, a line in the chat on login says so, with a link to our Discord for anyone who'd
+  like to help fill it in.
 
 ## 1.4.0
 

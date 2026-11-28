@@ -14,6 +14,24 @@ the score only moves when the character changes. Level-60 characters of every cl
 priests, Retribution paladins, Marksmanship and Survival hunters, every rogue, mage and warlock tree, Elemental and
 Enhancement shamans, and Balance and Feral druids.
 
+## Coverage
+
+<!-- coverage -->
+| Server | Characters scored |
+|---|---|
+| EU PvP | 730 |
+| EU Normal | 124 |
+| US PvP | 13 |
+| EU Roleplay | 4 |
+| EU Roleplay PvP | 3 |
+| US Normal | none yet |
+| US Roleplay | none yet |
+| US Roleplay PvP | none yet |
+
+A score ranks a character against every scored character of the same spec on all servers, so it means the same on
+every server. What differs is how many players have one: the servers with few characters are still filling in. We're looking for data contributors: if you'd like to help fill in your server, join us on [Discord](https://discord.gg/pnVEYu4).
+<!-- /coverage -->
+
 ## Install
 
 Install the package for your server (region and ruleset), e.g. **SimScore EU PvP**, from CurseForge, Wago or
@@ -28,7 +46,8 @@ daily.
   else (the other servers' folders are ignored, so the package's own folder is left empty and dropped).
 - `CHANGELOG.md`: the release notes on CurseForge and Wago; not in the zip.
 - `.github/workflows/release.yml`: downloads every server's scores from Instasims
-  (`/api/simscores/forever/<region>/<ruleset>.lua`), commits and tags `vYYYYMMDD`, and packages each server to
+  (`/api/simscores/forever/<region>/<ruleset>.lua`), writes each server's count into this README's Coverage and the
+  release notes (`.github/scripts/coverage.mjs`), commits and tags `vYYYYMMDD`, and packages each server to
   CurseForge, Wago and GitHub Releases.
 
 ### Before the first release

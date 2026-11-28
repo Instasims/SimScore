@@ -71,6 +71,21 @@ function S.Lookup(db, region, name)
   return out
 end
 
+-- How many characters the region's data holds (every loaded data addon of the region merges into one table)
+function S.Count(db, region)
+  local d = db and db[region]
+  local n = 0
+  if type(d) ~= "table" then return 0 end
+  for k, v in pairs(d) do
+    if k ~= "specs" and type(v) == "table" then n = n + 1 end
+  end
+  return n
+end
+
+S.DISCORD = "https://discord.gg/pnVEYu4"
+-- The login line when this server has no scores yet
+S.EMPTY = "|cffffd100SimScore:|r no scores for your server yet. We're looking for data contributors: join us on Discord, " .. S.DISCORD
+
 local function norm(s) return (s or ""):lower():gsub("%s+", "") end
 
 -- The data addons to load among the installed ones ({ name, region, ruleset } each): the player's region's, and of those

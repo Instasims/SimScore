@@ -26,6 +26,7 @@ local function loadData()
     if r then installed[#installed + 1] = { name = name, region = r, ruleset = GetAddOnMetadata(i, "X-SimScore-Ruleset") } end
   end
   for _, a in ipairs(S.Choose(installed, region, isPvP(), nil)) do LoadAddOn(a.name) end
+  if S.Count(SimScore_DB, region) == 0 then print(S.EMPTY) end
 end
 
 local function nameOf(unit)
