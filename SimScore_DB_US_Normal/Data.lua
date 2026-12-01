@@ -1,5 +1,33 @@
--- SimScore data by Instasims: us Normal, 2026-11-28T16:40:05.191Z, 0 characters
+-- SimScore data by Instasims: us Normal, 2026-12-01T19:36:12.894Z, 27 characters
 SimScore_DB = SimScore_DB or {}
 SimScore_DB["us"] = SimScore_DB["us"] or {}
 local d = SimScore_DB["us"]
 d.specs = { "Warrior/Fury", "Priest/Shadow", "Paladin/Retribution", "Hunter/Marksmanship", "Hunter/Survival", "Rogue/Assassination", "Rogue/Combat", "Rogue/Subtlety", "Mage/Arcane", "Mage/Fire", "Mage/Frost", "Warlock/Affliction", "Warlock/Demonology", "Warlock/Destruction", "Shaman/Elemental", "Shaman/Enhancement", "Druid/Balance", "Druid/Feral Combat" }
+d.packed = true
+d["Asana Everforge"]=5040
+d["Balayleb Stormweave"]=11947
+d["Barsavi Royce"]=5633
+d["Big Aluminum"]=20963
+d["Claire Solguard"]=21443
+d["Cursed Qt"]=16972
+d["Darnann Pyrestout"]=10896
+d["Dyrko Zaraki"]=13923
+d["Elan Drian"]=15595
+d["Felroth Xanatos"]=8848
+d["Froxin Jones"]=20513
+d["Garland Darkthrone"]=12321
+d["George Bones"]=6019
+d["Hades Stormbreaker"]=1072
+d["Hexy Smalls"]=25420
+d["Jay Hopps"]=19378
+d["Jett Forever"]=17291
+d["Jorsin Alk"]=6064
+d["Kalypsoe Rose"]=19426
+d["Mokdore Mightymage"]=5674
+d["Sir Cwolly"]=5731
+d["Smooth Brained"]=13516
+d["Thad Hammerstorm"]=8880
+d["Thick Rump"]=8786
+d["Thicktatior Tatiorsalad"]=1360
+d["Vanilla Tailwind"]=10148
+d["Zantetsuken Rifenheim"]=8515
