@@ -1,7 +1,9 @@
 # The SimScore package of the US PvP server: the tooltip addon and that server's data addon.
 package-as: SimScore_US_PvP
 # the upload's notes, kept out of the zip (ignored below)
-manual-changelog: CHANGELOG.md
+manual-changelog:
+  filename: CHANGELOG.md
+  markup-type: markdown
 move-folders:
   SimScore_US_PvP/SimScore: SimScore
   SimScore_US_PvP/SimScore_DB_US_PvP: SimScore_DB_US_PvP
