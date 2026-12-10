@@ -1,12 +1,20 @@
 # SimScore's daily release (simscore spec §7): every server's data file from Instasims, a tag of the day, and one
 # package per server to CurseForge, Wago and GitHub Releases (WowUp installs from all three) by the BigWigs packager.
 # Secrets: CF_API_KEY, WAGO_API_TOKEN. Variables: CF_PROJECT_<SERVER> and WAGO_PROJECT_<SERVER> per server (EU_PVP, …).
+# Optional variables for the sanity check (.github/scripts/check-new-data.mjs): MIN_NEW (100), MIN_MOVED (500),
+# MOVE_TENTHS (10 = 1.0 point), MAX_SHRINK (0.02).
 name: release
 on:
-  # the daily run: on once the CurseForge and Wago projects and their secrets and variables are set (README)
-  # schedule:
-  #   - cron: '0 6 * * *'
+  schedule:
+    # 03:07 UTC = 05:07 in Finland in winter, 06:07 in summer (GitHub's cron is UTC only; off the hour, when
+    # scheduled runs are least delayed)
+    - cron: '7 3 * * *'
   workflow_dispatch:
+    inputs:
+      force:
+        description: Release even if the sanity check finds too little new data (broken data still stops it)
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -24,13 +32,23 @@ jobs:
             for ruleset in normal pvp roleplay roleplay-pvp; do
               key=$(echo "$ruleset" | sed -e 's/roleplay-pvp/RoleplayPvP/' -e 's/^normal$/Normal/' -e 's/^pvp$/PvP/' -e 's/^roleplay$/Roleplay/')
               dir="SimScore_DB_$(echo "$region" | tr a-z A-Z)_${key}"
-              curl -fsS "https://instasims.org/api/simscores/forever/${region}/${ruleset}.lua" -o "$dir/Data.lua"
+              curl -fsS --retry 3 --retry-delay 30 "https://instasims.org/api/simscores/forever/${region}/${ruleset}.lua" -o "$dir/Data.lua"
             done
           done
+      - id: check
+        name: Check there's enough new data since the last release
+        run: node .github/scripts/check-new-data.mjs
+        env:
+          MIN_NEW: ${{ vars.MIN_NEW }}
+          MIN_MOVED: ${{ vars.MIN_MOVED }}
+          MOVE_TENTHS: ${{ vars.MOVE_TENTHS }}
+          MAX_SHRINK: ${{ vars.MAX_SHRINK }}
       - name: Write each server's coverage into the README and the release notes
+        if: steps.check.outputs.release == 'true' || inputs.force
         run: node .github/scripts/coverage.mjs
       - id: tag
         name: Commit and tag the day's data
+        if: steps.check.outputs.release == 'true' || inputs.force
         run: |
           tag="v$(date -u +%Y%m%d)"
           git config user.name "SimScore release"
@@ -43,6 +61,8 @@ jobs:
 
   package:
     needs: data
+    # nothing tagged when the check skipped the day
+    if: needs.data.outputs.tag != ''
     runs-on: ubuntu-latest
     strategy:
       # one at a time: each job creates the day's GitHub release if it's missing, and eight at once race to create it
