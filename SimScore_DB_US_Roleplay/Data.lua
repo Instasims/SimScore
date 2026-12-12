@@ -1,23 +1,23 @@
--- SimScore data by Instasims: us Roleplay, 2026-12-12T17:45:31.687Z, 27 characters
+-- SimScore data by Instasims: us Roleplay, 2026-12-12T17:59:52.237Z, 27 characters
 SimScore_DB = SimScore_DB or {}
 SimScore_DB["us"] = SimScore_DB["us"] or {}
 local d = SimScore_DB["us"]
 d.specs = { "Warrior/Fury", "Priest/Shadow", "Paladin/Retribution", "Hunter/Marksmanship", "Hunter/Survival", "Rogue/Assassination", "Rogue/Combat", "Rogue/Subtlety", "Mage/Arcane", "Mage/Fire", "Mage/Frost", "Warlock/Affliction", "Warlock/Demonology", "Warlock/Destruction", "Shaman/Elemental", "Shaman/Enhancement", "Druid/Balance", "Druid/Feral Combat" }
 d.packed = true
-d["Aevise Dawnstone"]=11459
+d["Aevise Dawnstone"]=11427
 d["Aurianne Lockewood"]=4226
 d["Blingleton Shlemble"]=6416
 d["Buru Luna"]=29682
 d["Dread Bloodfang"]=16050
 d["Eve Nightwind"]=17031
 d["Felvira Periwinkle"]=16460
-d["Fenfen Everbloom"]=13810
+d["Fenfen Everbloom"]=13778
 d["Freaklord Smalls"]=13954
 d["Friar Onions"]=9698
 d["Grimwald Gruffbeard"]={17231,15984}
 d["Holy Woogler"]=6819
 d["Kaffiene Storybaron"]=3553
-d["Lead Zeppelin"]=13409
+d["Lead Zeppelin"]=13377
 d["Lutherys Cliffgate"]=26083
 d["Maddie Striccara"]={25479,1736}
 d["Mata Mosca"]={17864,15047}
@@ -27,7 +27,7 @@ d["Notus Whispersong"]=21874
 d["Shallahs Davad"]={29163,28969}
 d["Siax Vane"]=1095
 d["Sindarin Stormbreaker"]=31524
-d["Theoven Burnington"]={15910,11016,8295}
+d["Theoven Burnington"]={15910,11016,8327}
 d["Thorfinn Cragweald"]={16040,5063}
 d["Torhan Blackveil"]=11015
 d["Xede Catliathon"]=17712
