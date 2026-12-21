@@ -19,13 +19,13 @@ Enhancement shamans, and Balance and Feral druids.
 <!-- coverage -->
 | Server | Characters scored |
 |---|---|
-| EU PvP | 149570 |
-| EU Normal | 36822 |
-| US PvP | 27281 |
-| US Normal | 3267 |
-| EU Roleplay PvP | 1512 |
-| EU Roleplay | 706 |
-| US Roleplay PvP | 501 |
+| EU PvP | 152031 |
+| EU Normal | 38032 |
+| US PvP | 29847 |
+| US Normal | 3445 |
+| EU Roleplay PvP | 1617 |
+| EU Roleplay | 715 |
+| US Roleplay PvP | 507 |
 | US Roleplay | 32 |
 
 A score ranks a character against every scored character of the same spec on all servers, so it means the same on
