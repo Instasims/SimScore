@@ -19,12 +19,12 @@ Enhancement shamans, and Balance and Feral druids.
 <!-- coverage -->
 | Server | Characters scored |
 |---|---|
-| EU PvP | 152923 |
-| EU Normal | 38394 |
-| US PvP | 30221 |
-| US Normal | 3531 |
-| EU Roleplay PvP | 1619 |
-| EU Roleplay | 755 |
+| EU PvP | 154499 |
+| EU Normal | 40049 |
+| US PvP | 31285 |
+| US Normal | 3790 |
+| EU Roleplay PvP | 1642 |
+| EU Roleplay | 757 |
 | US Roleplay PvP | 558 |
 | US Roleplay | 32 |
 
