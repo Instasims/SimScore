@@ -3,7 +3,7 @@
 Each release carries the day's scores.
 
 <!-- coverage -->
-**This release's scores:** EU PvP 190813 characters · EU Normal 61426 · US PvP 60490 · US Normal 10010 · US Roleplay PvP 2437 · EU Roleplay PvP 2323 · EU Roleplay 1066 · US Roleplay 106.
+**This release's scores:** EU PvP 194377 characters · US PvP 64540 · EU Normal 63320 · US Normal 10905 · US Roleplay PvP 2451 · EU Roleplay PvP 2379 · EU Roleplay 1112 · US Roleplay 107.
 
 Scores come from the characters Instasims has seen, so on most servers many players don't have one yet. We're looking for data contributors: if you'd like to help fill in your server, join us on [Discord](https://discord.gg/pnVEYu4).
 <!-- /coverage -->
